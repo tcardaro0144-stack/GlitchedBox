@@ -4,13 +4,18 @@ import { mascotMarkup } from "./mascot";
 export function appMarkup(): string {
   const sliders = EFFECT_DEFS.map(
     (def) => `
-      <label class="fader" data-effect="${def.id}">
-        <span class="fader-head">
+      <div class="fader" data-effect="${def.id}">
+        <div class="fader-head">
           <span class="fader-label">${def.label}</span>
-          <span class="fader-value" data-value="${def.id}">${def.defaultValue.toFixed(2)}</span>
-        </span>
+          <span class="fader-nudge">
+            <button type="button" data-nudge="${def.id}" data-dir="-1" aria-label="Decrease ${def.label}">-</button>
+            <span class="fader-value" data-value="${def.id}">${def.defaultValue.toFixed(2)}</span>
+            <button type="button" data-nudge="${def.id}" data-dir="1" aria-label="Increase ${def.label}">+</button>
+          </span>
+        </div>
         <span class="fader-hint">${def.hint}</span>
         <input
+          id="slider-${def.id}"
           type="range"
           min="${def.min}"
           max="${def.max}"
@@ -19,8 +24,8 @@ export function appMarkup(): string {
           data-slider="${def.id}"
           aria-label="${def.label}"
         />
-        <span class="fader-meter" data-meter="${def.id}"></span>
-      </label>
+        <button type="button" class="fader-meter" data-meter="${def.id}" aria-hidden="true"></button>
+      </div>
     `,
   ).join("");
 

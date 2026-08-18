@@ -83,7 +83,7 @@ export function randomizeParams(seed = Date.now()): EffectParams {
   const rng = mulberry32(seed >>> 0);
   const next = defaultParams();
   for (const def of EFFECT_DEFS) {
-    const bias = def.id === "asciiBurn" ? 0.25 : 0.85;
+    const bias = def.id === "asciiBurn" ? 0.6 : 0.85;
     next[def.id] = rng() < bias ? randomInRange(rng, 0.15, 0.95) : 0;
   }
   return clampParams(next);

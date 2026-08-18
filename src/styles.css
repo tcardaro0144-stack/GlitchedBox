@@ -24,10 +24,11 @@
 html,
 body {
   margin: 0;
-  min-height: 100%;
+  height: 100%;
   background: var(--bg);
   color: var(--text);
   font-family: var(--font-body);
+  overflow: hidden;
 }
 
 body {
@@ -60,9 +61,10 @@ body {
 }
 
 .crt-frame {
-  min-height: 100vh;
+  height: 100vh;
+  height: 100dvh;
   display: grid;
-  grid-template-rows: auto 1fr auto;
+  grid-template-rows: auto minmax(0, 1fr) auto;
 }
 
 .titlebar,
@@ -76,8 +78,8 @@ body {
   display: grid;
   grid-template-columns: 1fr auto 1fr;
   align-items: center;
-  gap: 16px;
-  padding: 16px 0 8px;
+  gap: 12px;
+  padding: 10px 0 6px;
 }
 
 .brand {
@@ -142,13 +144,13 @@ h1 {
 
 .mascot {
   position: relative;
-  width: 160px;
+  width: 120px;
   justify-self: center;
 }
 
 .mascot-svg {
-  width: 160px;
-  height: 150px;
+  width: 120px;
+  height: 112px;
   overflow: visible;
   filter: drop-shadow(0 0 10px rgba(0, 255, 240, 0.35));
 }
@@ -194,22 +196,28 @@ h1 {
 
 .workspace {
   display: grid;
-  grid-template-columns: 260px minmax(0, 1fr) 300px;
-  gap: 16px;
-  padding-bottom: 12px;
+  grid-template-columns: 250px minmax(0, 1fr) 280px;
+  gap: 14px;
+  padding-bottom: 8px;
+  min-height: 0;
 }
 
 .rail,
 .stage {
   min-width: 0;
+  min-height: 0;
+}
+
+.rail {
+  overflow: auto;
 }
 
 .panel {
   background: linear-gradient(180deg, var(--panel-2), var(--panel));
   border: 1px solid var(--line);
   box-shadow: 0 0 0 1px rgba(0, 255, 240, 0.04), 8px 8px 0 rgba(0, 0, 0, 0.45);
-  padding: 14px;
-  margin-bottom: 14px;
+  padding: 12px;
+  margin-bottom: 12px;
 }
 
 .panel-kicker {
@@ -342,8 +350,8 @@ kbd {
 
 .stage {
   display: grid;
-  grid-template-rows: 1fr auto;
-  min-height: 520px;
+  grid-template-rows: minmax(0, 1fr) auto;
+  min-height: 0;
 }
 
 .bezel {
@@ -355,7 +363,7 @@ kbd {
     0 0 0 2px var(--cyan),
     0 0 24px rgba(0, 255, 240, 0.2);
   overflow: hidden;
-  aspect-ratio: 16 / 10;
+  min-height: 240px;
 }
 
 #glitch-canvas {
@@ -405,7 +413,7 @@ kbd {
 
 .faders {
   display: grid;
-  gap: 10px;
+  gap: 8px;
 }
 
 .fader-head {
@@ -423,15 +431,15 @@ kbd {
 .fader-hint {
   display: block;
   color: var(--dim);
-  font-size: 16px;
-  margin: 2px 0 6px;
+  font-size: 15px;
+  margin: 1px 0 4px;
 }
 
 input[type="range"] {
   -webkit-appearance: none;
   appearance: none;
   width: 100%;
-  height: 8px;
+  height: 16px;
   background: linear-gradient(90deg, #161622, var(--magenta), var(--cyan));
   outline: none;
   cursor: pointer;
@@ -439,20 +447,57 @@ input[type="range"] {
 
 input[type="range"]::-webkit-slider-thumb {
   -webkit-appearance: none;
-  width: 14px;
-  height: 18px;
+  width: 18px;
+  height: 24px;
   background: var(--lime);
   box-shadow: 2px 2px 0 #000;
   border: 0;
+  cursor: grab;
+}
+
+input[type="range"]::-moz-range-thumb {
+  width: 18px;
+  height: 24px;
+  background: var(--lime);
+  box-shadow: 2px 2px 0 #000;
+  border: 0;
+  border-radius: 0;
+  cursor: grab;
+}
+
+input[type="range"]::-moz-range-track {
+  height: 16px;
+  background: linear-gradient(90deg, #161622, var(--magenta), var(--cyan));
+}
+
+.fader-nudge {
+  display: flex;
+  gap: 6px;
+  align-items: center;
+}
+
+.fader-nudge button {
+  padding: 4px 7px;
+  min-width: 24px;
+  box-shadow: 2px 2px 0 #000;
 }
 
 .fader-meter {
   display: block;
-  height: 4px;
+  width: 100%;
+  height: 12px;
   margin-top: 6px;
   background: #15151f;
   position: relative;
   overflow: hidden;
+  cursor: pointer;
+  box-shadow: none;
+  padding: 0;
+  touch-action: none;
+}
+
+.fader-meter:hover {
+  background: #1b1b28;
 }
 
 .fader-meter::after {
@@ -551,6 +596,6 @@ input[type="range"]::-webkit-slider-thumb {
   }
 
   .stage {
-    min-height: 360px;
+    min-height: 280px;
   }
 }

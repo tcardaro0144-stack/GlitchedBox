@@ -6,6 +6,7 @@ import {
   EFFECT_DEFS,
   mixParams,
   randomizeParams,
+  type EffectId,
   type EffectParams,
 } from "./engine/effects";
 import { detectSourceKind, kindLabel, type SourceKind } from "./engine/fileTypes";
@@ -13,6 +14,7 @@ import { createCanvas, drawContained, paintTestCard, rasterizeText } from "./eng
 import { Renderer } from "./engine/renderer";
 import { downloadBlob, imageDataToPng, stamp } from "./export/download";
 import { encodeGif } from "./export/gif";
+import { clamp } from "./lib/clamp";
 import { startMascot } from "./ui/mascot";
 import { appMarkup } from "./ui/markup";
 
@@ -183,7 +185,33 @@ export function boot(root: HTMLElement): void {
     slider.addEventListener("input", () => {
       setParams({ ...params, [def.id]: Number(slider.value) });
     });
+
+    const meter = root.querySelector<HTMLElement>(`[data-meter="${def.id}"]`);
+    const applyMeter = (event: PointerEvent) => {
+      if (!meter) return;
+      const rect = meter.getBoundingClientRect();
+      const t = rect.width === 0 ? 0 : (event.clientX - rect.left) / rect.width;
+      setParams({ ...params, [def.id]: clamp(t, def.min, def.max) });
+    };
+    meter?.addEventListener("pointerdown", (event) => {
+      event.preventDefault();
+      meter.setPointerCapture(event.pointerId);
+      applyMeter(event);
+    });
+    meter?.addEventListener("pointermove", (event) => {
+      if (meter.hasPointerCapture(event.pointerId)) applyMeter(event);
+    });
   }
+
+  root.querySelectorAll<HTMLButtonElement>("[data-nudge]").forEach((button) => {
+    button.addEventListener("click", () => {
+      const id = button.dataset.nudge as EffectId | undefined;
+      const dir = Number(button.dataset.dir);
+      const effect = EFFECT_DEFS.find((item) => item.id === id);
+      if (!id || !effect || Number.isNaN(dir)) return;
+      setParams({ ...params, [id]: params[id] + dir * 0.05 });
+    });
+  });
 
   must(root.querySelector("#btn-reset")).addEventListener("click", () => {
     setParams(defaultParams());
