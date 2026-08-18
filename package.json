@@ -1,0 +1,24 @@
+{
+  "name": "glitchbox",
+  "version": "0.1.0",
+  "private": true,
+  "type": "module",
+  "description": "Offline retro procedural synth-canvas. Circuit-bend images, text, and audio into VHS-glitched cyberpunk art.",
+  "scripts": {
+    "dev": "vite --host 0.0.0.0 --port 5173",
+    "build": "tsc --noEmit && vite build",
+    "preview": "vite preview --host 0.0.0.0 --port 4173",
+    "test": "vitest run",
+    "test:watch": "vitest"
+  },
+  "dependencies": {
+    "@fontsource/press-start-2p": "^5.3.0",
+    "@fontsource/vt323": "^5.3.0",
+    "gifenc": "^1.0.3"
+  },
+  "devDependencies": {
+    "typescript": "^7.0.2",
+    "vite": "^8.2.1",
+    "vitest": "^4.1.10"
+  }
+}
